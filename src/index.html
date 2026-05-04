@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Menu</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-dark">
+            <div class="container">
+                <span class="navbar-brand fw-bold fs-4">Snake Game</span>
+                <span class="navbar-text" id="navbar-recorde">Recorde: 0</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6 text-center">
+                <div class="titulo-bloco mb-4">
+                    <h1 class="display-3 fw-bold titulo-jogo">SNAKE</h1>
+                    <p class="lead subtitulo">Use as setas do teclado para guiar a cobra</p>
+                </div>
+
+                <div class="card card-recorde mb-4">
+                    <div class="card-body py-3">
+                        <div class="row align-items-center justify-content-between">
+                            <div class="col">
+                                <span class="label-card">Melhor pontuação</span>
+                                <div class="valor-recorde" id="recorde-display">0</div>
+                            </div>
+
+                            <div class="col">
+                                <span class="icone-trofeu">🏆</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <p class="label-secao mb-2">Dificuldade</p>
+                    <div class="btn-group w-100" role="group">
+                        <input type="radio" class="btn-check" name="dificuldade" id="facil" value="200">
+                        <label for="facil" class="btn btn-outline-dif">FÁCIL</label>
+
+                        <input type="radio" class="btn-check" name="dificuldade" id="medio" value="130">
+                        <label for="medio" class="btn btn-outline-dif">MÉDIO</label>
+
+                        <input type="radio" class="btn-check" name="dificuldade" id="dificil" value="70">
+                        <label for="dificil" class="btn btn-outline-dif">DIFÍCIL</label>
+                    </div>
+                </div>
+
+                <a href="jogo.html" class="btn btn-jogar w-100 mb-3" id="btn-jogar">
+                    JOGAR
+                </a>
+
+                <div class="card card-instrucoes">
+                    <div class="card-body">
+                        <p class="label-card mb-3">Como jogar</p>
+                        <div class="row g-2 text-start">
+                            <div class="col-6">
+                                <div class="instrucao-item">⬅️ ⬆️ ⬇️ ➡️ &nbsp; Mover</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="instrucao-item">🍎 &nbsp; +10 pontos</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="instrucao-item">🚧 &nbsp; Evite as paredes</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="instrucao-item">🐍 &nbsp; Evite seu corpo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const recorde = localStorage.getItem("cobra_recorde") || 0;
+        document.getElementById('recorde-display').textContent = recorde;
+        document.getElementById('navbar-recorde').textContent = "Recorde: " + recorde;
+        
+        document.getElementById("btn-jogar").addEventListener('click', () => {
+            const dificuldadeSelecionada = document.querySelector('input[ name = "dificuldade"]:checked').value; //Pegar o valor da dificuldade para velocidade
+            localStorage.setItem('cobra_velocidade', dificuldadeSelecionada) //Valor do input como velocidade da cobra
+        })
+    </script>
+</body>
+</html>

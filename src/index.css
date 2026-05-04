@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Press+Start+2P&display=swap');
+
+:root {
+    --verde: #4ADE80;
+    --verde-escuro: #16A34A;
+    --fundo: #0A0F0A;
+    --fundo-card: #0F1A0F;
+    --card: #1A1A2E;
+    --borda: #1F3320;
+    --texto: #D1FAE5;
+    --esmaecido: #6B7280;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(ellipse at 20% 20%, rgba(74, 22, 128, 0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(22, 163, 74, 0.05) 0%, transparent 60%);
+}
+
+.navbar {
+    background-color: var(--card);
+    border-bottom: 1px solid var(--borda) ;
+}
+
+.navbar-brand {
+    font-family: "Press Start 2P", monospace;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--verde) !important;
+    letter-spacing: 1px;
+}
+
+.titulo-jogo {
+    font-family: "Press Start 2P", monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: clamp(2rem, 8.5vw, 3.5rem) !important;
+    color: var(--verde);
+    filter: drop-shadow(0px 0px 40px var(--verde));
+}
+
+.subtitulo {
+    color: var(--esmaecido);
+}
+
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--borda);
+}
+
+.label-card, .label-secao {
+    color: var(--esmaecido);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.valor-recorde, .icone-trofeu {
+    font-family: 'Press Start 2P', monospace;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--verde);
+    font-size: 2rem !important;
+}
+
+.btn-outline-dif {
+    background-color: var(--fundo-card);
+    border-color: var(--borda);
+    color: var(--esmaecido);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px;
+    transition: all 0.2s;
+}
+
+.btn-check:checked + .btn-outline-dif {
+    background-color: var(--verde-escuro);
+    border-color: var(--verde);
+    color: #ffffff;
+}
+
+.btn-outline-dif:hover {
+    background-color: #1A1A2E !important;
+    border-color: var(--verde) !important;
+    color: var(--verde) !important;
+}
+
+.btn-jogar {
+    color: aliceblue;
+    font-family: "Press Start 2P", monospace;
+    font-weight: 400;
+    font-style: normal;
+    background-color: var(--verde-escuro);
+    font-size: 1.8rem;
+    text-decoration: none;
+    display: block;
+    border-radius: 12px;
+    text-shadow: 0px 0px 20px #ffffff30;
+    box-shadow: 0 0 24px rgba(74, 222, 128, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-jogar:hover {
+    background-color: var(--verde) !important;
+    color: white !important;
+    transform: scale(105%);
+    box-shadow: 0 0 40px rgba(74, 222, 128, 0.5);
+}
+
+.instrucao-item {
+    display: flex;
+    color: var(--texto);
+    align-items: center;
+    justify-content: center;
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    height: 2rem !important;
+}
